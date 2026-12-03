@@ -352,7 +352,7 @@ const starName=n=>lang==='ko'&&KO_STAR[n]||n;
 const objName=o=>lang==='ko'?o.ko:o.n;
 function phaseOf(ms,lat,lng){const s=sunPos(ms),a=altaz(s.ra,s.dec,lstOf(ms,lng),lat);let k;
   if(a.alt>=0)k='day';else if(a.alt>=-12)k=a.az<180?'dawn':'sunset';else k='night';return{k,alt:a.alt}}
-function xy(alt,az){const r=176*(90-alt)/90,a=(az+rot)*D;return[200-r*Math.sin(a),200-r*Math.cos(a)]}
+function xy(alt,az){const r=176*(90-alt)/90,a=(az+rot)*D;return[200+r*Math.sin(a),200-r*Math.cos(a)]}
 const pad=v=>String(v).padStart(2,'0');
 
 function staticText(){document.documentElement.lang=lang;document.title='Here, Stars';$('brand').textContent='Here, Stars';
@@ -421,7 +421,7 @@ function render(){
   const lo=vis<.5?.35:1;
   g+=labels.map(([x,y,s,c,isName,w])=>isName?`<text opacity="${w?1:lo}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-family="Space Mono,Gowun Dodum,monospace" font-size="${w?9:7.4}"${w?' font-weight="700"':''}>${esc(s)}</text>`:`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Gowun Dodum,monospace" font-size="7.4" letter-spacing=".3" opacity="${.9*lo}">${esc(s)}</text>`).join('');
   const sp=selPos(P,objs);if(sp)g+=`<circle cx="${sp[0]}" cy="${sp[1]}" r="8" fill="none" stroke="#FF2A85" stroke-width="1.2"/>`;
-  [0,90,180,270].forEach((az,i)=>{const a=(az+rot)*D,x=200-190*Math.sin(a),y=200-190*Math.cos(a),c=i%2?'#FF2A85':'#00F0FF';
+  [0,90,180,270].forEach((az,i)=>{const a=(az+rot)*D,x=200+190*Math.sin(a),y=200-190*Math.cos(a),c=i%2?'#FF2A85':'#00F0FF';
     g+=`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="6" fill="#05070E" stroke="#3B494B"/><text x="${x}" y="${y+10.5}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Gowun Dodum,monospace" font-size="30">${tx.compass[i]}</text>`});
   if(hintOn&&!cmpOn)g+=HINT;
   $('sky').innerHTML=g;
