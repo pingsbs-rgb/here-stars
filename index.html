@@ -24,7 +24,9 @@ button,input{font:inherit;color:inherit}
 .night{background:#05070E}
 .dawn{background:linear-gradient(180deg,#2B4C7E 0%,#6D6898 52%,#C4A7CB 100%)}
 .sunset{background:linear-gradient(180deg,#1E3A8A 0%,#7C2D56 50%,#EA580C 100%)}
-.day{background:linear-gradient(180deg,#0284C7 0%,#38BDF8 55%,#BAE6FD 100%)}
+.day{background:linear-gradient(180deg,#0A5F92 0%,#2A8FC4 48%,#8FA57A 74%,#C79A3C 100%)}
+.day .now h2,.day footer,.day #offLbl{color:#13243A}
+.day .scrub input{accent-color:#0B3E66}
 .brand{display:flex;align-items:center;gap:7px;padding:12px 16px 0;font:400 14px var(--px);color:var(--cyan);letter-spacing:.6px;text-shadow:0 0 8px rgba(0,240,255,.55)}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 16px 6px}
 .loc{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.3;text-transform:uppercase}
@@ -247,13 +249,13 @@ const BG=Array.from({length:260},()=>({ra:rnd()*360,de:Math.asin(2*rnd()-1)/D,r:
 
 const KO_STAR={Polaris:'북극성',Kochab:'코카브',Pherkad:'페르카드',Dubhe:'두베',Merak:'메라크',Phecda:'페크다',Megrez:'메그레즈',Alioth:'알리오트',Mizar:'미자르',Alkaid:'알카이드',Caph:'카프',Schedar:'셰다르',Ruchbah:'루크바',Segin:'세긴',Alpheratz:'알페라츠',Scheat:'셰아트',Markab:'마르카브',Algenib:'알게니브',Enif:'에니프',Homam:'호맘',Mirach:'미라크',Almach:'알마크',Mirfak:'미르팍',Algol:'알골',Capella:'카펠라',Menkalinan:'멘칼리난',Elnath:'엘나트',Hassaleh:'하살레',Aldebaran:'알데바란',Pleiades:'플레이아데스성단',Betelgeuse:'베텔게우스',Rigel:'리겔',Bellatrix:'벨라트릭스',Saiph:'사이프',Alnitak:'알니타크',Alnilam:'알닐람',Mintaka:'민타카',Meissa:'메이사',Castor:'카스토르',Pollux:'폴룩스',Alhena:'알헤나',Mebsuta:'메브수타',Tejat:'테자트',Wasat:'와사트',Mekbuda:'메크부다',Sirius:'시리우스',Mirzam:'미르잠',Adhara:'아다라',Wezen:'베젠',Aludra:'알루드라',Procyon:'프로키온',Gomeisa:'고메이사',Regulus:'레굴루스',Algieba:'알기에바',Adhafera:'아다페라',Zosma:'조스마',Chertan:'케르탄',Denebola:'데네볼라',Arcturus:'아르크투루스',Muphrid:'무프리드',Izar:'이자르',Nekkar:'네카르',Seginus:'세기누스',Spica:'스피카',Porrima:'포리마',Vindemiatrix:'빈데미아트릭스',Kraz:'크라즈',Algorab:'알고라브',Minkar:'민카르',Antares:'안타레스',Acrab:'아크라브',Dschubba:'주바',Shaula:'샤울라',Sargas:'사르가스',Lesath:'레사트','Kaus Australis':'카우스 아우스트랄리스','Kaus Media':'카우스 메디아','Kaus Borealis':'카우스 보레알리스',Alnasl:'알나슬',Nunki:'눙키',Ascella:'아스켈라',Vega:'베가',Sheliak:'셸리아크',Sulafat:'술라파트',Deneb:'데네브',Sadr:'사드르',Albireo:'알비레오',Altair:'알타이르',Tarazed:'타라제드',Alshain:'알샤인',Fomalhaut:'포말하우트',Sadalsuud:'사달수우드',Sadalmelik:'사달멜리크',Sadachbia:'사다크비아',Skat:'스카트',Alrescha:'알레샤',Diphda:'디프다','Baten Kaitos':'바텐 카이토스',Mira:'미라',Menkar:'멘카르',Hamal:'하말',Sheratan:'셰라탄',Mesarthim:'메사르팀',Alderamin:'알데라민',Alfirk:'알피르크',Errai:'에라이',Canopus:'카노푸스',Alphard:'알파드',Rasalhague:'라스알하게',Yildun:'일디룬'};
 const T={
- ko:{north:'북쪽 고정',rot:n=>`${n}° 회전`,resetN:'북쪽으로',now:'지금 보이는 밝은 천체',neon:'네온 별자리',planets:'행성',hint:'드래그해서 회전 · 별을 탭하세요',
+ ko:{north:'북쪽 고정',rot:n=>`${n}° 회전`,resetN:'북쪽으로',now:'추천하는 별',neon:'네온 별자리',planets:'행성',hint:'드래그해서 회전 · 별을 탭하세요',
   title:'하늘 설정',sub:'위치, 날짜, 관측 시간 (한국 시간 기준)',lang:'언어',spots:'추천 장소',name:'장소 이름',lat:'위도',lng:'경도',date:'날짜',time:'시간',hour:'시',min:'분',ap:'오전 / 오후',am:'오전',pm:'오후',
   apply:'적용하기',reset:'현재 시간·위치로 되돌리기',phase:{night:'깊은 밤',dawn:'새벽',sunset:'노을',day:'낮'},custom:'사용자 지정 위치',cur:'현재 위치',planet:'행성',sunSub:'항성',lit:p=>`${p}% 밝음`,
   empty:'밝은 별이 보이지 않는 시간대예요.',rise:'일출',set:'일몰',geoFail:'GPS를 쓸 수 없어 남산서울타워로 설정했어요. 위도·경도를 직접 넣을 수 있어요.',gps:'위치·시간 설정',close:'닫기',play:'시간 재생',pause:'일시정지',shift:'시간 이동',
   when:(mo,d,h,mi)=>`${mo}월 ${d}일 · ${h<12?'오전':'오후'} ${(h%12)||12}:${mi}`,coords:(la,ln)=>`${la>=0?'북위':'남위'} ${Math.abs(la).toFixed(4)} · ${ln>=0?'동경':'서경'} ${Math.abs(ln).toFixed(4)}`,
   compass:['북','동','남','서'],alt:a=>`고도 ${a}°`,sky:'선택한 장소와 시간의 하늘 지도'},
- en:{north:'NORTH UP',rot:n=>`ROTATED ${n}°`,resetN:'Reset to North',now:'VISIBLE NOW',neon:'NEON SKY',planets:'PLANETS',hint:'DRAG TO ROTATE · TAP ANY STAR',
+ en:{north:'NORTH UP',rot:n=>`ROTATED ${n}°`,resetN:'Reset to North',now:'RECOMMENDED STARS',neon:'NEON SKY',planets:'PLANETS',hint:'DRAG TO ROTATE · TAP ANY STAR',
   title:'SKY SETTINGS',sub:'Location, date, and observation time (KST).',lang:'LANGUAGE',spots:'SUGGESTED SPOTS',name:'NAME',lat:'LATITUDE',lng:'LONGITUDE',date:'DATE',time:'TIME PICKER',hour:'HOUR',min:'MIN',ap:'AM / PM',am:'AM',pm:'PM',
   apply:'APPLY',reset:'Reset to current time & location',phase:{night:'DEEP NIGHT',dawn:'DAWN',sunset:'SUNSET',day:'DAYTIME'},custom:'Custom Observer',cur:'Current Location',planet:'Planet',sunSub:'Our Star',lit:p=>`${p}% lit`,
   empty:'No bright stars at this hour.',rise:'Sunrise',set:'Sunset',geoFail:'GPS is unavailable here, so N Seoul Tower is used. You can type coordinates.',gps:'Location and time settings',close:'Close settings',play:'Play time',pause:'Pause time',shift:'Shift time',
