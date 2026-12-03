@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Here, Stars</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Orbit&family=Gothic+A1:wght@400;600&family=Nanum+Gothic+Coding:wght@400;700&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Gowun+Dodum&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: retro arcade night-sky instrument, from the user's Stitch design system; Korean first, English as a setting
    IDEA: a planisphere dial you hold up to the sky
    PICTURE: the live circular sky dome, computed from lat/lng/time
-   COLOUR and TYPE: #05070E night, neon cyan, magenta, gold; Silkscreen + Orbit (pixel/display), Space Mono + Nanum Gothic Coding (numbers), Space Grotesk + Gothic A1 (body)
+   COLOUR and TYPE: #05070E night, neon cyan, magenta, gold; Silkscreen + Gowun Dodum (pixel/display), Space Mono + Gowun Dodum (numbers), Space Grotesk + Gowun Dodum (body)
    LAYOUT: fixed 375x812 phone shell: HUD, dial, visible-now chips, time scrubber, bottom-sheet settings */
 :root{color-scheme:dark;--sky:#05070E;--surf:#0B0E18;--surf2:#14192B;--cyan:#00F0FF;--mag:#FF2A85;--gold:#FFD166;--ink:#E1E2ED;--mute:#B9CACB;--line:#3B494B;--dim:#849495;
---px:Silkscreen,Orbit,monospace;--mono:"Space Mono","Nanum Gothic Coding",monospace;--body:"Space Grotesk","Gothic A1",system-ui,sans-serif}
+--px:Silkscreen,Gowun Dodum,monospace;--mono:"Space Mono","Gowun Dodum",monospace;--body:"Space Grotesk","Gowun Dodum",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#020308;color:var(--ink);font:14px/1.45 var(--body);overflow-x:clip}
 body{display:grid;place-items:center;min-height:100svh}
@@ -49,12 +49,11 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;paddin
 .pill .cmpb span{color:inherit;font-weight:400}
 .pill .cmpb{font-size:24px!important;padding:6px 14px!important;gap:7px!important}.pill .cmpb svg{width:22px;height:22px}
 .pill .rl{font-size:24px!important}
-.tog{position:relative;width:260px;height:56px;flex:none;border-radius:99px;background:#171B2C;border:1px solid #2A3048;box-shadow:inset 0 2px 6px rgba(0,0,0,.55);transition:border-color .25s,background .25s}
+.tog{position:relative;width:260px;height:56px;flex:none;border-radius:99px;cursor:pointer;background:#171B2C;border:1px solid #2A3048;box-shadow:inset 0 2px 6px rgba(0,0,0,.55);transition:border-color .25s,background .25s}
 .tog.on{background:#0E1F2B;border-color:rgba(0,240,255,.28)}
 .knob{position:absolute;top:4px;left:4px;width:136px;height:45px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;background:#0B0E18;border:1.5px solid #E30071;color:#E30071;font:400 24px var(--px);cursor:pointer;transition:left .28s cubic-bezier(.2,0,0,1),color .25s,border-color .25s}
 .tog.on .knob{left:calc(100% - 140px);color:#00F0FF;border-color:#00F0FF;box-shadow:0 0 10px rgba(0,240,255,.4)}
-.side{position:absolute;top:0;bottom:0;left:144px;right:6px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--cyan);font:700 15px var(--mono);white-space:nowrap;cursor:pointer;padding:0}
-.side:disabled{cursor:default}
+.side{position:absolute;top:0;bottom:0;left:144px;right:6px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--cyan);font:700 15px var(--mono);white-space:nowrap;padding:0;pointer-events:none}
 .tog.on .side{left:6px;right:144px}
 @media (prefers-reduced-motion:reduce){.knob{transition:none}}
 #scan{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;transition:opacity .5s}
@@ -149,7 +148,7 @@ footer i{display:inline-block;vertical-align:middle;margin-right:5px}
   </header>
   <main>
     <p id="summary" class="sum"></p>
-    <div class="tog" id="tog"><button id="cmp" class="knob" role="switch" aria-checked="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l3 8h-6z" fill="currentColor"/><path d="M12 20l-3-8h6z" fill="currentColor" opacity=".45"/></svg><span data-t="cmp"></span></button><button id="rotLbl" class="side mono" disabled></button></div>
+    <div class="tog" id="tog"><button id="cmp" class="knob" role="switch" aria-checked="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l3 8h-6z" fill="currentColor"/><path d="M12 20l-3-8h6z" fill="currentColor" opacity=".45"/></svg><span data-t="cmp"></span></button><span id="rotLbl" class="side mono" aria-live="polite"></span></div>
     <div id="wrap">
       <svg id="sky" viewBox="-8 -8 416 416" role="img"></svg>
       
@@ -288,7 +287,7 @@ const T={
   apply:'적용하기',reset:'현재 시간·위치로 되돌리기',phase:{night:'깊은 밤',dawn:'새벽',sunset:'노을',day:'낮'},custom:'사용자 지정 위치',cur:'현재 위치',planet:'행성',sunSub:'항성',lit:p=>`${p}% 밝음`,
   empty:'밝은 별이 보이지 않는 시간대예요.',rise:'일출',set:'일몰',geoFail:'GPS를 쓸 수 없어 남산서울타워로 설정했어요. 위도·경도를 직접 넣을 수 있어요.',gps:'위치·시간 설정',close:'닫기',play:'시간 재생',pause:'일시정지',shift:'시간 이동',
   when:(mo,d,h,mi)=>`${mo}월 ${d}일 · ${h<12?'오전':'오후'} ${(h%12)||12}:${mi}`,coords:(la,ln)=>`${la>=0?'북위':'남위'} ${Math.abs(la).toFixed(4)} · ${ln>=0?'동경':'서경'} ${Math.abs(ln).toFixed(4)}`,
-  compass:['N','E','S','W'],scanning:'지금 계신 곳의 하늘을 찾는 중…',found:c=>`찾았어요!\n${c}`,noGps:'위치를 찾지 못해서\n남산서울타워 기준으로 보여드려요',here:'지금 여기서',at:p=>`${p}에서`,sumN:(w,c,p)=>`${w} 별자리 <b>${c}</b>개 · 행성 <b>${p}</b>개가 보여요`,sumD:(w,c)=>`${w} 별자리 <b>${c}</b>개가 떠 있지만 낮이라 안 보여요`,cmp:'나침반',cmpOn:(d,h)=>`폰 방향 ${d} ${h}°`,cmpWait:'방향 읽는 중…',noSensor:'나침반 센서를 쓸 수 없어요. 폰에서 열어주세요.',locate:'내 위치 찾기',edit:'장소·시간 바꾸기',alt:a=>`고도 ${a}°`,sky:'선택한 장소와 시간의 하늘 지도'},
+  compass:['N','E','S','W'],scanning:'지금 계신 곳의 하늘을 찾는 중…',found:c=>`찾았어요!\n${c}`,noGps:'위치를 찾지 못해서\n남산서울타워 기준으로 보여드려요',here:'지금 여기서',at:p=>`${p}에서`,sumN:(w,c,p)=>`${w} 별자리 <b>${c}</b>개 · 행성 <b>${p}</b>개가 보여요`,sumD:(w,c)=>`${w} 별자리 <b>${c}</b>개가 떠 있지만 낮이라 안 보여요`,cmp:'내 방향',cmpOn:(d,h)=>`폰 방향 ${d} ${h}°`,cmpWait:'방향 읽는 중…',noSensor:'나침반 센서를 쓸 수 없어요. 폰에서 열어주세요.',locate:'내 위치 찾기',edit:'장소·시간 바꾸기',alt:a=>`고도 ${a}°`,sky:'선택한 장소와 시간의 하늘 지도'},
  en:{north:'NORTH UP',rot:n=>`ROTATED ${n}°`,resetN:'Reset to North',now:'RECOMMENDED STARS',neon:'NEON SKY',planets:'PLANETS',hint:'DRAG TO ROTATE · TAP ANY STAR',
   title:'SKY SETTINGS',sub:'Location, date, and observation time (KST).',lang:'LANGUAGE',spots:'SUGGESTED SPOTS',name:'NAME',lat:'LATITUDE',lng:'LONGITUDE',date:'DATE',time:'TIME PICKER',hour:'HOUR',min:'MIN',ap:'AM / PM',am:'AM',pm:'PM',
   apply:'APPLY',reset:'Reset to current time & location',phase:{night:'DEEP NIGHT',dawn:'DAWN',sunset:'SUNSET',day:'DAYTIME'},custom:'Custom Observer',cur:'Current Location',planet:'Planet',sunSub:'Our Star',lit:p=>`${p}% lit`,
@@ -381,10 +380,10 @@ function render(){
     g+=`<circle cx="${x}" cy="${y}" r="8" fill="#FFD166" stroke="#FFF4D6" stroke-width="1.2" filter="url(#gl)"/><circle class="hit" data-k="sun" cx="${x}" cy="${y}" r="18" fill="transparent"/></g>`;
     labels.push([x+20,y+3,sunO.a.alt<3?(sunO.a.az<180?tx.rise:tx.set):objName(sunO),'#FFD166',1,700])}
   const lo=vis<.5?.35:1;
-  g+=labels.map(([x,y,s,c,isName,w])=>isName?`<text opacity="${w?1:lo}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-family="Space Mono,Nanum Gothic Coding,monospace" font-size="${w?9:7.4}"${w?' font-weight="700"':''}>${esc(s)}</text>`:`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Orbit,monospace" font-size="7.4" letter-spacing=".3" opacity="${.9*lo}">${esc(s)}</text>`).join('');
+  g+=labels.map(([x,y,s,c,isName,w])=>isName?`<text opacity="${w?1:lo}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-family="Space Mono,Gowun Dodum,monospace" font-size="${w?9:7.4}"${w?' font-weight="700"':''}>${esc(s)}</text>`:`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Gowun Dodum,monospace" font-size="7.4" letter-spacing=".3" opacity="${.9*lo}">${esc(s)}</text>`).join('');
   const sp=selPos(P,objs);if(sp)g+=`<circle cx="${sp[0]}" cy="${sp[1]}" r="8" fill="none" stroke="#FF2A85" stroke-width="1.2"/>`;
   [0,90,180,270].forEach((az,i)=>{const a=(az+rot)*D,x=200-190*Math.sin(a),y=200-190*Math.cos(a),c=i%2?'#FF2A85':'#00F0FF';
-    g+=`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="6" fill="#05070E" stroke="#3B494B"/><text x="${x}" y="${y+10.5}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Orbit,monospace" font-size="30">${tx.compass[i]}</text>`});
+    g+=`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="6" fill="#05070E" stroke="#3B494B"/><text x="${x}" y="${y+10.5}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Gowun Dodum,monospace" font-size="30">${tx.compass[i]}</text>`});
   if(hintOn&&!cmpOn)g+=HINT;
   $('sky').innerHTML=g;
   tip(P,objs,sp);chips(P,objs);
@@ -412,7 +411,6 @@ sky.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypo
 sky.addEventListener('pointerup',()=>{if(drag&&!drag.moved){const h=drag.t.closest&&drag.t.closest('[data-k]');sel=h?h.dataset.k:null;render()}drag=null;sky.classList.remove('drag')});
 sky.addEventListener('pointercancel',()=>{drag=null;sky.classList.remove('drag')});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel=sel===b.dataset.k?null:b.dataset.k;render()}});
-$('rotLbl').onclick=()=>{rot=0;render()};
 $('off').oninput=e=>{off=+e.target.value;render()};
 
 function openSheet(){draft={...st};$('geoNote').textContent='';fillSheet();$('ov').hidden=false;$('close').focus({preventScroll:true})}
@@ -461,7 +459,7 @@ async function cmpStart(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)
   cmpOn=true;head=null;hintOn=false;addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri);
   clearTimeout(cmpTO);cmpTO=setTimeout(()=>{if(cmpOn&&head==null){cmpStop(true);toast(t().noSensor)}},2500);render()}
 function cmpStop(keep){cmpOn=false;removeEventListener('deviceorientationabsolute',onOri);removeEventListener('deviceorientation',onOri);clearTimeout(cmpTO);if(!keep)rot=0;render()}
-$('cmp').onclick=()=>{cmpOn?cmpStop(false):cmpStart()};
+$('tog').onclick=()=>{cmpOn?cmpStop(false):cmpStart()};
 st={...st,...nowKst()};sel=null;
 staticText();render();locate();
 }
