@@ -29,19 +29,50 @@ button,input{font:inherit;color:inherit}
 .day .scrub input{accent-color:#0B3E66}
 .brand{display:flex;align-items:center;gap:7px;padding:40px 16px 0;font:400 14px var(--px);color:var(--cyan);letter-spacing:.6px;text-shadow:0 0 8px rgba(0,240,255,.55)}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 16px 6px}
-.loc{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.3;text-transform:uppercase}
+.loc{display:flex;align-items:center;gap:6px;font-size:19px;line-height:1.3;text-transform:uppercase}
 .loc i{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none;box-shadow:0 0 8px var(--cyan)}
 .coords{font-size:11px;color:var(--mute);margin-top:4px;white-space:nowrap}
 .rt{display:flex;align-items:center;gap:8px;text-align:right;flex:none}
-#hudTime{font-size:11px;font-weight:700;color:var(--cyan);white-space:nowrap}
+#hudTime{font-size:13px;font-weight:700;color:var(--cyan);white-space:nowrap;margin-top:4px}
 #hudPhase{font-size:11px;color:var(--mute)}
 .icon{width:44px;height:44px;border-radius:6px;background:var(--surf2);border:1px solid var(--line);display:grid;place-items:center;color:var(--cyan);cursor:pointer}
 .icon:hover,.icon:focus-visible{border-color:var(--cyan);outline:none}
-main{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 10px}
-.pill{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:99px;background:var(--surf2);border:1px solid var(--cyan);font-size:11px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 10px}
+.hb{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;color:inherit;font:inherit;border-radius:6px}
+.hb:hover .chev,.hb:focus-visible .chev{color:var(--cyan)}
+.chev{color:var(--mute);flex:none;margin-left:2px}
+#hLoc{flex:1 1 auto}#hudLoc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+.sum{margin:0;padding:0 12px;font:400 12px/1.4 var(--px);color:var(--cyan);text-align:center;text-shadow:0 0 8px rgba(0,240,255,.45);min-height:17px}
+.sum b{color:var(--gold);font-weight:400}
+.cmpb{display:flex;align-items:center;gap:5px;border:1px solid var(--cyan)!important;color:var(--cyan)!important;background:var(--surf)!important}
+.cmpb[aria-pressed="true"]{background:var(--cyan)!important;color:#00363A!important}
+.pill .cmpb span{color:inherit;font-weight:400}
+.pill .cmpb{font-size:24px!important;padding:6px 14px!important;gap:7px!important}.pill .cmpb svg{width:22px;height:22px}
+.pill .rl{font-size:24px!important}
+.tog{position:relative;width:260px;height:56px;flex:none;border-radius:99px;background:#171B2C;border:1px solid #2A3048;box-shadow:inset 0 2px 6px rgba(0,0,0,.55);transition:border-color .25s,background .25s}
+.tog.on{background:#0E1F2B;border-color:rgba(0,240,255,.28)}
+.knob{position:absolute;top:4px;left:4px;width:136px;height:45px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;background:#0B0E18;border:1.5px solid #E30071;color:#E30071;font:400 24px var(--px);cursor:pointer;transition:left .28s cubic-bezier(.2,0,0,1),color .25s,border-color .25s}
+.tog.on .knob{left:calc(100% - 140px);color:#00F0FF;border-color:#00F0FF;box-shadow:0 0 10px rgba(0,240,255,.4)}
+.side{position:absolute;top:0;bottom:0;left:144px;right:6px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--cyan);font:700 15px var(--mono);white-space:nowrap;cursor:pointer;padding:0}
+.side:disabled{cursor:default}
+.tog.on .side{left:6px;right:144px}
+@media (prefers-reduced-motion:reduce){.knob{transition:none}}
+#scan{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;transition:opacity .5s}
+#scan[hidden]{display:none}#scan.out{opacity:0}
+#scan .sweep{position:absolute;inset:6.5%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(0,240,255,.05) 250deg,rgba(0,240,255,.45) 358deg,transparent 360deg);animation:spin 1.3s linear infinite}
+#scan .ring{position:absolute;inset:6.5%;border-radius:50%;border:2px solid rgba(0,240,255,.6);box-shadow:0 0 18px rgba(0,240,255,.5) inset}
+#scanTxt{position:relative;margin:0;white-space:pre-line;max-width:78%;background:rgba(5,7,14,.88);border:1px solid var(--cyan);border-radius:6px;padding:8px 12px;font:400 12px/1.5 var(--px);color:var(--cyan);text-align:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#scan .sweep{animation:none}}
+#toast{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:5;max-width:92%;background:var(--surf2);border:1px solid var(--mag);border-radius:6px;padding:7px 10px;font-size:12px;color:var(--ink);text-align:center}
+#toast[hidden]{display:none}
+.pill{display:flex;align-items:center;gap:8px;padding:5px;border-radius:99px;background:var(--surf2);border:1px solid var(--cyan);font-size:11px}
 .pill span{color:var(--cyan);font-weight:700;white-space:nowrap}
 .pill button{border:1px solid var(--mag);background:var(--surf);color:#FFB1C5;border-radius:99px;padding:6px 10px;font-size:11px;cursor:pointer;font-family:var(--px)}
 .pill button:disabled{opacity:.35;cursor:default}
+.pill .rl{border:0;background:none;color:var(--cyan);font-weight:700;font-family:var(--mono);padding:6px 12px 6px 6px;white-space:nowrap}
+.pill .rl:disabled{opacity:1}
+.pill .rl:not(:disabled):hover{color:#fff}
 #wrap{position:relative;width:100%;max-width:400px;aspect-ratio:1}
 #sky{width:100%;height:100%;touch-action:none;user-select:none;cursor:grab;display:block}
 #sky.drag{cursor:grabbing}
@@ -56,17 +87,17 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;paddi
 #tip small{display:block;font:11px var(--mono);color:var(--mute)}
 #tip[hidden]{display:none}
 .now{width:100%}
-.now h2{margin:0 6px 6px;font:400 11px var(--px);color:var(--mute)}
+.now h2{margin:0 6px 8px;font:400 16px var(--px);color:var(--mute)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:0 6px 6px;scrollbar-width:none}
 .chip{flex:none;border:1px solid var(--line);background:rgba(11,14,24,.82);border-radius:6px;padding:6px 9px;cursor:pointer;text-align:left;min-height:44px}
-.chip b{display:block;font:400 11px var(--px);color:var(--ink)}
+.chip b{display:block;font:400 19px/1.25 var(--px);color:var(--ink);margin-bottom:2px}
 .chip small{font:11px var(--mono);color:var(--cyan)}
 .chip.on{border-color:var(--mag)}
 .empty{font-size:12px;color:var(--mute);padding:0 6px}
 .scrub{width:100%;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:6px 6px 0}
 .scrub input{width:100%;accent-color:var(--cyan);height:28px}
 #offLbl{font-size:11px;color:var(--cyan);min-width:56px;text-align:right}
-footer{display:flex;justify-content:space-between;gap:4px 8px;padding:10px 16px 56px;font:11px var(--mono);color:var(--mute);flex-wrap:wrap}
+footer{display:flex;justify-content:space-between;gap:4px 8px;padding:10px 16px 56px;font:16px var(--mono);color:var(--mute);flex-wrap:wrap}
 footer i{display:inline-block;vertical-align:middle;margin-right:5px}
 #ov{position:absolute;inset:0;z-index:10;background:rgba(5,7,14,.75);display:flex;align-items:flex-end}
 #ov[hidden]{display:none}
@@ -107,20 +138,23 @@ footer i{display:inline-block;vertical-align:middle;margin-right:5px}
 <div id="app" class="night">
   <div class="brand"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#FFD166"/></svg><span id="brand"></span></div>
   <header>
-    <div>
-      <div class="loc px"><i></i><span id="hudLoc"></span></div>
+    <button class="hb" id="hLoc">
+      <div class="loc px"><i></i><span id="hudLoc"></span><svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+      <div id="hudTime" class="mono"></div>
       <div class="coords mono" id="hudCoords"></div>
-    </div>
+    </button>
     <div class="rt">
-      <div><div id="hudTime" class="mono"></div><div id="hudPhase" class="px"></div></div>
       <button class="icon" id="gear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></button>
     </div>
   </header>
   <main>
-    <div class="pill"><span id="rotLbl" class="mono"></span><button id="north" disabled data-t="resetN"></button></div>
+    <p id="summary" class="sum"></p>
+    <div class="tog" id="tog"><button id="cmp" class="knob" role="switch" aria-checked="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l3 8h-6z" fill="currentColor"/><path d="M12 20l-3-8h6z" fill="currentColor" opacity=".45"/></svg><span data-t="cmp"></span></button><button id="rotLbl" class="side mono" disabled></button></div>
     <div id="wrap">
       <svg id="sky" viewBox="-8 -8 416 416" role="img"></svg>
       
+      <div id="scan" hidden><div class="sweep"></div><div class="ring"></div><p id="scanTxt"></p></div>
+      <div id="toast" hidden></div>
       <div id="tip" hidden><b id="tipA"></b><small id="tipB"></small></div>
     </div>
     <section class="now"><h2 data-t="now"></h2><div class="chips" id="chips"></div></section>
@@ -254,13 +288,13 @@ const T={
   apply:'적용하기',reset:'현재 시간·위치로 되돌리기',phase:{night:'깊은 밤',dawn:'새벽',sunset:'노을',day:'낮'},custom:'사용자 지정 위치',cur:'현재 위치',planet:'행성',sunSub:'항성',lit:p=>`${p}% 밝음`,
   empty:'밝은 별이 보이지 않는 시간대예요.',rise:'일출',set:'일몰',geoFail:'GPS를 쓸 수 없어 남산서울타워로 설정했어요. 위도·경도를 직접 넣을 수 있어요.',gps:'위치·시간 설정',close:'닫기',play:'시간 재생',pause:'일시정지',shift:'시간 이동',
   when:(mo,d,h,mi)=>`${mo}월 ${d}일 · ${h<12?'오전':'오후'} ${(h%12)||12}:${mi}`,coords:(la,ln)=>`${la>=0?'북위':'남위'} ${Math.abs(la).toFixed(4)} · ${ln>=0?'동경':'서경'} ${Math.abs(ln).toFixed(4)}`,
-  compass:['북','동','남','서'],alt:a=>`고도 ${a}°`,sky:'선택한 장소와 시간의 하늘 지도'},
+  compass:['N','E','S','W'],scanning:'지금 계신 곳의 하늘을 찾는 중…',found:c=>`찾았어요!\n${c}`,noGps:'위치를 찾지 못해서\n남산서울타워 기준으로 보여드려요',here:'지금 여기서',at:p=>`${p}에서`,sumN:(w,c,p)=>`${w} 별자리 <b>${c}</b>개 · 행성 <b>${p}</b>개가 보여요`,sumD:(w,c)=>`${w} 별자리 <b>${c}</b>개가 떠 있지만 낮이라 안 보여요`,cmp:'나침반',cmpOn:(d,h)=>`폰 방향 ${d} ${h}°`,cmpWait:'방향 읽는 중…',noSensor:'나침반 센서를 쓸 수 없어요. 폰에서 열어주세요.',locate:'내 위치 찾기',edit:'장소·시간 바꾸기',alt:a=>`고도 ${a}°`,sky:'선택한 장소와 시간의 하늘 지도'},
  en:{north:'NORTH UP',rot:n=>`ROTATED ${n}°`,resetN:'Reset to North',now:'RECOMMENDED STARS',neon:'NEON SKY',planets:'PLANETS',hint:'DRAG TO ROTATE · TAP ANY STAR',
   title:'SKY SETTINGS',sub:'Location, date, and observation time (KST).',lang:'LANGUAGE',spots:'SUGGESTED SPOTS',name:'NAME',lat:'LATITUDE',lng:'LONGITUDE',date:'DATE',time:'TIME PICKER',hour:'HOUR',min:'MIN',ap:'AM / PM',am:'AM',pm:'PM',
   apply:'APPLY',reset:'Reset to current time & location',phase:{night:'DEEP NIGHT',dawn:'DAWN',sunset:'SUNSET',day:'DAYTIME'},custom:'Custom Observer',cur:'Current Location',planet:'Planet',sunSub:'Our Star',lit:p=>`${p}% lit`,
   empty:'No bright stars at this hour.',rise:'Sunrise',set:'Sunset',geoFail:'GPS is unavailable here, so N Seoul Tower is used. You can type coordinates.',gps:'Location and time settings',close:'Close settings',play:'Play time',pause:'Pause time',shift:'Shift time',
   when:(mo,d,h,mi)=>`${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]} ${d} · ${(h%12)||12}:${mi} ${h<12?'AM':'PM'}`,coords:(la,ln)=>`${Math.abs(la).toFixed(4)}° ${la>=0?'N':'S'}, ${Math.abs(ln).toFixed(4)}° ${ln>=0?'E':'W'}`,
-  compass:['N','E','S','W'],alt:a=>`Alt ${a}°`,sky:'Sky dome for the chosen place and time'}};
+  compass:['N','E','S','W'],scanning:'Finding the sky above you…',found:c=>`Found you!\n${c}`,noGps:'Location unavailable.\nShowing N Seoul Tower.',here:'From here now:',at:p=>`From ${p}:`,sumN:(w,c,p)=>`${w} <b>${c}</b> constellations · <b>${p}</b> planets`,sumD:(w,c)=>`${w} <b>${c}</b> constellations up · daylight`,cmp:'COMPASS',cmpOn:(d,h)=>`FACING ${d} ${h}°`,cmpWait:'Reading heading…',noSensor:'No compass sensor here. Open it on a phone.',locate:'Find my location',edit:'Change place and time',alt:a=>`Alt ${a}°`,sky:'Sky dome for the chosen place and time'}};
 const PRESETS=[{ko:'남산서울타워, 서울',en:'N Seoul Tower, Seoul',ks:'남산서울타워',es:'N Seoul Tower',lat:37.5512,lng:126.9882,sil:'tower'},
  {ko:'해운대 해수욕장, 부산',en:'Haeundae Beach, Busan',ks:'해운대',es:'Haeundae Beach',lat:35.1587,lng:129.1604,sil:'sea'},
  {ko:'성산일출봉, 제주',en:'Seongsan Ilchulbong, Jeju',ks:'성산일출봉',es:'Seongsan Ilchulbong',lat:33.4581,lng:126.9425,sil:'sea'},
@@ -285,7 +319,7 @@ const pad=v=>String(v).padStart(2,'0');
 
 function staticText(){document.documentElement.lang=lang;document.title='Here, Stars';$('brand').textContent='Here, Stars';
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t()[e.dataset.t]});
-  $('gear').setAttribute('aria-label',t().gps);$('close').setAttribute('aria-label',t().close);$('off').setAttribute('aria-label',t().shift);
+  $('gear').setAttribute('aria-label',t().locate);$('hLoc').setAttribute('aria-label',t().edit);$('close').setAttribute('aria-label',t().close);$('off').setAttribute('aria-label',t().shift);
   $('sky').setAttribute('aria-label',t().sky);
   document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang))}
 
@@ -295,11 +329,11 @@ function render(){
   $('app').className=ph.k;
   const k=new Date(ms+9*36e5);
   $('hudTime').textContent=tx.when(k.getUTCMonth()+1,k.getUTCDate(),k.getUTCHours(),pad(k.getUTCMinutes()));
-  $('hudPhase').textContent=tx.phase[ph.k];
   $('hudLoc').textContent=placeName(st);
   $('hudCoords').textContent=tx.coords(st.lat,st.lng);
   const r=((Math.round(rot)%360)+360)%360;
-  $('rotLbl').textContent=r?tx.rot(r):tx.north;$('north').disabled=!r;
+  $('rotLbl').textContent=cmpOn?(head==null?'…':`${dirOf(norm(head)).en} ${Math.round(norm(head))}°`):r?`↺ ${r}°`:'';$('rotLbl').disabled=cmpOn||!r;$('rotLbl').title=r&&!cmpOn?tx.resetN:'';
+  $('cmp').setAttribute('aria-checked',cmpOn);$('tog').classList.toggle('on',cmpOn);
   $('offLbl').textContent=off?`${off>0?'+':'−'}${Math.floor(Math.abs(off)/60)}h${Math.abs(off)%60?pad(Math.abs(off)%60):''}`:'±0h';
   const P=S.map(s=>altaz(s.ra,s.de,L,lat));
   let g=`<defs><clipPath id="cl"><circle cx="200" cy="200" r="176"/></clipPath><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="vg"><stop offset="0" stop-color="#0B1124" stop-opacity=".35"/><stop offset=".75" stop-color="#05070E" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>`;
@@ -325,6 +359,9 @@ function render(){
   const mo=moonPos(ms),su=sunPos(ms);
   objs.push({k:'moon',n:'Moon',ko:'달',c:'#F4F1E8',a:altaz(mo.ra,mo.dec,L,lat),ill:(1-cos(norm(mo.lon-su.lon)))/2});
   objs.push({k:'sun',n:'Sun',ko:'태양',c:'#FFB347',a:altaz(su.ra,su.dec,L,lat)});
+  {const nC=C.filter(c=>c.ch.flat().some(i=>P[i].alt>2)).length,nP=objs.filter(o=>o.k[0]==='p'&&o.a.alt>0).length;
+   const w=st.custom==='@cur'&&!off?tx.here:tx.at(st.pi!=null?(lang==='ko'?PRESETS[st.pi].ks:PRESETS[st.pi].es):placeName(st));
+   $('summary').innerHTML=ph.k==='day'?tx.sumD(esc(w),nC):tx.sumN(esc(w),nC,nP)}
   objs.forEach(o=>{if(o.a.alt<0||o.k==='sun')return;const[x,y]=xy(o.a.alt,o.a.az);
     if(o.k==='moon')g+=`<circle cx="${x}" cy="${y}" r="6" fill="#F4F1E8" opacity="${.35+.65*o.ill}" filter="url(#gl)"/>`;
     else g+=`<circle cx="${x}" cy="${y}" r="3.4" fill="${o.c}" filter="url(#gl)"/>`+(o.n==='Saturn'?`<ellipse cx="${x}" cy="${y}" rx="6.5" ry="2.2" fill="none" stroke="#FFD166" transform="rotate(-18 ${x} ${y})"/>`:'');
@@ -346,9 +383,9 @@ function render(){
   const lo=vis<.5?.35:1;
   g+=labels.map(([x,y,s,c,isName,w])=>isName?`<text opacity="${w?1:lo}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-family="Space Mono,Nanum Gothic Coding,monospace" font-size="${w?9:7.4}"${w?' font-weight="700"':''}>${esc(s)}</text>`:`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Orbit,monospace" font-size="7.4" letter-spacing=".3" opacity="${.9*lo}">${esc(s)}</text>`).join('');
   const sp=selPos(P,objs);if(sp)g+=`<circle cx="${sp[0]}" cy="${sp[1]}" r="8" fill="none" stroke="#FF2A85" stroke-width="1.2"/>`;
-  [0,90,180,270].forEach((az,i)=>{const a=(az+rot)*D,x=200-196*Math.sin(a),y=200-196*Math.cos(a),c=i%2?'#FF2A85':'#00F0FF';
-    g+=`<rect x="${x-8}" y="${y-8}" width="16" height="16" rx="3" fill="#05070E" stroke="#3B494B"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Orbit,monospace" font-size="11">${tx.compass[i]}</text>`});
-  if(hintOn)g+=HINT;
+  [0,90,180,270].forEach((az,i)=>{const a=(az+rot)*D,x=200-190*Math.sin(a),y=200-190*Math.cos(a),c=i%2?'#FF2A85':'#00F0FF';
+    g+=`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="6" fill="#05070E" stroke="#3B494B"/><text x="${x}" y="${y+10.5}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Orbit,monospace" font-size="30">${tx.compass[i]}</text>`});
+  if(hintOn&&!cmpOn)g+=HINT;
   $('sky').innerHTML=g;
   tip(P,objs,sp);chips(P,objs);
 }
@@ -370,16 +407,16 @@ const sky=$('sky');let drag=null,raf=0;
 const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
 const ang=e=>{const b=sky.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)/D};
 sky.addEventListener('pointerdown',e=>{drag={a:ang(e),x:e.clientX,y:e.clientY,moved:false,t:e.target};sky.setPointerCapture(e.pointerId)});
-sky.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;drag.moved=true;sky.classList.add('drag');if(hintOn){hintOn=false;}
+sky.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;drag.moved=true;sky.classList.add('drag');if(cmpOn)cmpStop(true);if(hintOn){hintOn=false;}
   const a=ang(e);let d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;rot+=d;drag.a=a;req()});
 sky.addEventListener('pointerup',()=>{if(drag&&!drag.moved){const h=drag.t.closest&&drag.t.closest('[data-k]');sel=h?h.dataset.k:null;render()}drag=null;sky.classList.remove('drag')});
 sky.addEventListener('pointercancel',()=>{drag=null;sky.classList.remove('drag')});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel=sel===b.dataset.k?null:b.dataset.k;render()}});
-$('north').onclick=()=>{rot=0;render()};
+$('rotLbl').onclick=()=>{rot=0;render()};
 $('off').oninput=e=>{off=+e.target.value;render()};
 
 function openSheet(){draft={...st};$('geoNote').textContent='';fillSheet();$('ov').hidden=false;$('close').focus({preventScroll:true})}
-function closeSheet(){$('ov').hidden=true;$('gear').focus()}
+function closeSheet(){$('ov').hidden=true;$('hLoc').focus()}
 function fillSheet(){$('iName').value=placeName(draft);$('iLat').value=draft.lat;$('iLng').value=draft.lng;$('iDate').value=draft.date;wheel();presets()}
 function wheel(){const H=(draft.h%12)||12;
   $('hP').textContent=pad(H===1?12:H-1);$('hV').textContent=pad(H);$('hN').textContent=pad(H===12?1:H+1);
@@ -397,18 +434,36 @@ const coord=(id,key,lim)=>$(id).oninput=e=>{const v=parseFloat(e.target.value);i
 coord('iLat','lat',90);coord('iLng','lng',180);
 $('iDate').onchange=e=>{if(e.target.value){draft.date=e.target.value;wheel()}};
 $('apply').onclick=()=>{st={...draft};off=0;$('off').value=0;sel=null;closeSheet();render()};
-$('reset').onclick=()=>{const k=new Date(Date.now()+9*36e5);draft.date=`${k.getUTCFullYear()}-${pad(k.getUTCMonth()+1)}-${pad(k.getUTCDate())}`;draft.h=k.getUTCHours();draft.m=k.getUTCMinutes()-k.getUTCMinutes()%5;
-  Object.assign(draft,{pi:0,custom:'',lat:PRESETS[0].lat,lng:PRESETS[0].lng});fillSheet();
-  const fail=()=>{$('geoNote').textContent=t().geoFail};
-  try{navigator.geolocation.getCurrentPosition(p=>{Object.assign(draft,{pi:null,custom:'@cur',lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4)});fillSheet();$('geoNote').textContent=''},fail,{timeout:4000})}catch(_){fail()}};
+$('reset').onclick=()=>{closeSheet();locate()};
 $('seg').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('here-stars-lang',lang)}catch(_){}
   if(draft&&draft.pi==null&&draft.custom!=='@cur')draft.custom=$('iName').value;staticText();if(draft)fillSheet();render()};
-$('gear').onclick=openSheet;$('close').onclick=closeSheet;
+$('gear').onclick=()=>locate();$('hLoc').onclick=openSheet;$('close').onclick=closeSheet;
 $('ov').onclick=e=>{if(e.target.id==='ov')closeSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeSheet()});
 new ResizeObserver(()=>render()).observe($('wrap'));
-sel='s'+SI.Betelgeuse;
-staticText();render();
+function nowKst(){const k=new Date(Date.now()+9*36e5);return{date:`${k.getUTCFullYear()}-${pad(k.getUTCMonth()+1)}-${pad(k.getUTCDate())}`,h:k.getUTCHours(),m:k.getUTCMinutes()}}
+let scanT=0;
+function locate(){const t0=Date.now(),sc=$('scan');clearTimeout(scanT);sc.classList.remove('out');sc.hidden=false;$('scanTxt').textContent=t().scanning;
+  let fired=false;const fin=(p)=>{if(fired)return;fired=true;setTimeout(()=>{
+    const base={...nowKst()};
+    st=p?{...base,pi:null,custom:'@cur',lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4)}:{...base,pi:0,custom:'',lat:PRESETS[0].lat,lng:PRESETS[0].lng};
+    off=0;$('off').value=0;sel=null;render();
+    $('scanTxt').textContent=p?t().found(t().coords(st.lat,st.lng)):t().noGps;
+    scanT=setTimeout(()=>{sc.classList.add('out');scanT=setTimeout(()=>{sc.hidden=true},500)},p?1300:2200)},Math.max(0,1100-(Date.now()-t0)))};
+  try{navigator.geolocation.getCurrentPosition(fin,()=>fin(null),{timeout:6000,maximumAge:60000})}catch(_){fin(null)}
+  setTimeout(()=>fin(null),7000)}
+let cmpOn=false,head=null,cmpTO=0,toastT=0;
+function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},3200)}
+function onOri(e){let h=null;if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;
+  if(h==null)return;h=norm(h+((screen.orientation&&screen.orientation.angle)||0));
+  head=head==null?h:head+(((h-head)%360+540)%360-180)*.2;rot=-head;req()}
+async function cmpStart(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);try{if(ios&&typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){toast(t().noSensor);return}}}catch(_){}
+  cmpOn=true;head=null;hintOn=false;addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri);
+  clearTimeout(cmpTO);cmpTO=setTimeout(()=>{if(cmpOn&&head==null){cmpStop(true);toast(t().noSensor)}},2500);render()}
+function cmpStop(keep){cmpOn=false;removeEventListener('deviceorientationabsolute',onOri);removeEventListener('deviceorientation',onOri);clearTimeout(cmpTO);if(!keep)rot=0;render()}
+$('cmp').onclick=()=>{cmpOn?cmpStop(false):cmpStart()};
+st={...st,...nowKst()};sel=null;
+staticText();render();locate();
 }
 </script>
 </body>
