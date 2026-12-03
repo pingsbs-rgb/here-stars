@@ -49,13 +49,23 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;paddin
 .pill .cmpb span{color:inherit;font-weight:400}
 .pill .cmpb{font-size:24px!important;padding:6px 14px!important;gap:7px!important}.pill .cmpb svg{width:22px;height:22px}
 .pill .rl{font-size:24px!important}
-.tog{position:relative;width:260px;height:56px;flex:none;border-radius:99px;cursor:pointer;background:#171B2C;border:1px solid #2A3048;box-shadow:inset 0 2px 6px rgba(0,0,0,.55);transition:border-color .25s,background .25s}
+.tog{position:relative;width:260px;height:56px;flex:none;border-radius:99px;background:#171B2C;border:1px solid #2A3048;box-shadow:inset 0 2px 6px rgba(0,0,0,.55);transition:border-color .25s,background .25s}
 .tog.on{background:#0E1F2B;border-color:rgba(0,240,255,.28)}
-.knob{position:absolute;top:4px;left:4px;width:136px;height:45px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;background:#0B0E18;border:1.5px solid #E30071;color:#E30071;font:400 24px var(--px);cursor:pointer;transition:left .28s cubic-bezier(.2,0,0,1),color .25s,border-color .25s}
-.tog.on .knob{left:calc(100% - 140px);color:#00F0FF;border-color:#00F0FF;box-shadow:0 0 10px rgba(0,240,255,.4)}
-.side{position:absolute;top:0;bottom:0;left:144px;right:6px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--cyan);font:700 15px var(--mono);white-space:nowrap;padding:0;pointer-events:none}
-.tog.on .side{left:6px;right:144px}
-@media (prefers-reduced-motion:reduce){.knob{transition:none}}
+.slider{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:46px;border-radius:99px;background:#0B0E18;border:1.5px solid #E30071;transition:left .28s cubic-bezier(.2,0,0,1),border-color .25s,box-shadow .25s;pointer-events:none}
+.tog.on .slider{left:50%;border-color:#00F0FF;box-shadow:0 0 10px rgba(0,240,255,.4)}
+.opt{position:absolute;top:0;bottom:0;width:50%;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;background:none;padding:0;cursor:pointer;border-radius:99px;transition:color .25s,opacity .25s}
+.opt .m{display:flex;align-items:center;gap:6px;line-height:1}
+.opt .s{font:700 10px var(--mono);line-height:1.1;color:var(--cyan);min-height:0}
+.opt .s:empty{display:none}
+#optN{left:0;color:#E30071}
+#optN .m{font:400 24px var(--px)}
+#optMe{right:0;color:#00F0FF}
+#optMe .m{font:400 16px var(--body);-webkit-text-stroke:.5px currentColor;paint-order:stroke fill}
+html[lang=en] #optMe .m{font:400 12px var(--px);-webkit-text-stroke:0}
+.tog.on #optN{color:#5B6478}
+.tog:not(.on) #optMe{opacity:.8}
+.opt:focus-visible{outline:2px solid var(--mag);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){.slider{transition:none}}
 #scan{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;transition:opacity .5s}
 #scan[hidden]{display:none}#scan.out{opacity:0}
 #scan .sweep{position:absolute;inset:6.5%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(0,240,255,.05) 250deg,rgba(0,240,255,.45) 358deg,transparent 360deg);animation:spin 1.3s linear infinite}
@@ -148,7 +158,7 @@ footer i{display:inline-block;vertical-align:middle;margin-right:5px}
   </header>
   <main>
     <p id="summary" class="sum"></p>
-    <div class="tog" id="tog"><button id="cmp" class="knob" role="switch" aria-checked="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l3 8h-6z" fill="currentColor"/><path d="M12 20l-3-8h6z" fill="currentColor" opacity=".45"/></svg><span data-t="cmp"></span></button><span id="rotLbl" class="side mono" aria-live="polite"></span></div>
+    <div class="tog" id="tog" role="radiogroup"><span class="slider" aria-hidden="true"></span><button id="optN" class="opt" role="radio" aria-checked="true" aria-label="N"><span class="m"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l3 8h-6z" fill="currentColor"/><path d="M12 20l-3-8h6z" fill="currentColor" opacity=".45"/></svg>N</span><span class="s" id="rotLbl"></span></button><button id="optMe" class="opt" role="radio" aria-checked="false"><span class="m" data-t="cmp"></span><span class="s" id="hdg"></span></button></div>
     <div id="wrap">
       <svg id="sky" viewBox="-8 -8 416 416" role="img"></svg>
       
@@ -293,7 +303,7 @@ const T={
   apply:'APPLY',reset:'Reset to current time & location',phase:{night:'DEEP NIGHT',dawn:'DAWN',sunset:'SUNSET',day:'DAYTIME'},custom:'Custom Observer',cur:'Current Location',planet:'Planet',sunSub:'Our Star',lit:p=>`${p}% lit`,
   empty:'No bright stars at this hour.',rise:'Sunrise',set:'Sunset',geoFail:'GPS is unavailable here, so N Seoul Tower is used. You can type coordinates.',gps:'Location and time settings',close:'Close settings',play:'Play time',pause:'Pause time',shift:'Shift time',
   when:(mo,d,h,mi)=>`${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]} ${d} · ${(h%12)||12}:${mi} ${h<12?'AM':'PM'}`,coords:(la,ln)=>`${Math.abs(la).toFixed(4)}° ${la>=0?'N':'S'}, ${Math.abs(ln).toFixed(4)}° ${ln>=0?'E':'W'}`,
-  compass:['N','E','S','W'],scanning:'Finding the sky above you…',found:c=>`Found you!\n${c}`,noGps:'Location unavailable.\nShowing N Seoul Tower.',here:'From here now:',at:p=>`From ${p}:`,sumN:(w,c,p)=>`${w} <b>${c}</b> constellations · <b>${p}</b> planets`,sumD:(w,c)=>`${w} <b>${c}</b> constellations up · daylight`,cmp:'COMPASS',cmpOn:(d,h)=>`FACING ${d} ${h}°`,cmpWait:'Reading heading…',noSensor:'No compass sensor here. Open it on a phone.',locate:'Find my location',edit:'Change place and time',alt:a=>`Alt ${a}°`,sky:'Sky dome for the chosen place and time'}};
+  compass:['N','E','S','W'],scanning:'Finding the sky above you…',found:c=>`Found you!\n${c}`,noGps:'Location unavailable.\nShowing N Seoul Tower.',here:'From here now:',at:p=>`From ${p}:`,sumN:(w,c,p)=>`${w} <b>${c}</b> constellations · <b>${p}</b> planets`,sumD:(w,c)=>`${w} <b>${c}</b> constellations up · daylight`,cmp:'MY VIEW',cmpOn:(d,h)=>`FACING ${d} ${h}°`,cmpWait:'Reading heading…',noSensor:'No compass sensor here. Open it on a phone.',locate:'Find my location',edit:'Change place and time',alt:a=>`Alt ${a}°`,sky:'Sky dome for the chosen place and time'}};
 const PRESETS=[{ko:'남산서울타워, 서울',en:'N Seoul Tower, Seoul',ks:'남산서울타워',es:'N Seoul Tower',lat:37.5512,lng:126.9882,sil:'tower'},
  {ko:'해운대 해수욕장, 부산',en:'Haeundae Beach, Busan',ks:'해운대',es:'Haeundae Beach',lat:35.1587,lng:129.1604,sil:'sea'},
  {ko:'성산일출봉, 제주',en:'Seongsan Ilchulbong, Jeju',ks:'성산일출봉',es:'Seongsan Ilchulbong',lat:33.4581,lng:126.9425,sil:'sea'},
@@ -331,8 +341,8 @@ function render(){
   $('hudLoc').textContent=placeName(st);
   $('hudCoords').textContent=tx.coords(st.lat,st.lng);
   const r=((Math.round(rot)%360)+360)%360;
-  $('rotLbl').textContent=cmpOn?(head==null?'…':`${dirOf(norm(head)).en} ${Math.round(norm(head))}°`):r?`↺ ${r}°`:'';$('rotLbl').disabled=cmpOn||!r;$('rotLbl').title=r&&!cmpOn?tx.resetN:'';
-  $('cmp').setAttribute('aria-checked',cmpOn);$('tog').classList.toggle('on',cmpOn);
+  $('rotLbl').textContent=!cmpOn&&r?`↺ ${r}°`:'';$('hdg').textContent=cmpOn?(head==null?'…':`${dirOf(norm(head)).en} ${Math.round(norm(head))}°`):'';
+  $('optN').setAttribute('aria-checked',!cmpOn);$('optMe').setAttribute('aria-checked',cmpOn);$('tog').classList.toggle('on',cmpOn);
   $('offLbl').textContent=off?`${off>0?'+':'−'}${Math.floor(Math.abs(off)/60)}h${Math.abs(off)%60?pad(Math.abs(off)%60):''}`:'±0h';
   const P=S.map(s=>altaz(s.ra,s.de,L,lat));
   let g=`<defs><clipPath id="cl"><circle cx="200" cy="200" r="176"/></clipPath><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="vg"><stop offset="0" stop-color="#0B1124" stop-opacity=".35"/><stop offset=".75" stop-color="#05070E" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>`;
@@ -459,7 +469,7 @@ async function cmpStart(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)
   cmpOn=true;head=null;hintOn=false;addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri);
   clearTimeout(cmpTO);cmpTO=setTimeout(()=>{if(cmpOn&&head==null){cmpStop(true);toast(t().noSensor)}},2500);render()}
 function cmpStop(keep){cmpOn=false;removeEventListener('deviceorientationabsolute',onOri);removeEventListener('deviceorientation',onOri);clearTimeout(cmpTO);if(!keep)rot=0;render()}
-$('tog').onclick=()=>{cmpOn?cmpStop(false):cmpStart()};
+$('optN').onclick=()=>{if(cmpOn)cmpStop(false);else{rot=0;render()}};$('optMe').onclick=()=>{if(!cmpOn)cmpStart()};
 st={...st,...nowKst()};sel=null;
 staticText();render();locate();
 }
