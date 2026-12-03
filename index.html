@@ -26,11 +26,11 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#020308;color:var(--ink);font:14px/1.45 var(--body);overflow-x:clip}
 body{display:grid;place-items:center;min-height:100svh}
-@media (max-width:500px){body{display:block;background:#05070E}html body #app{width:100%;height:auto;min-height:100svh;max-width:none;margin:0}}
+@media (max-width:500px){body{display:block;background:#05070E}html body #app{width:100%;height:auto;min-height:100svh;max-width:none;margin:0;overflow-y:visible}}
 button,input{font:inherit;color:inherit}
 .px{font-family:var(--px);letter-spacing:.5px}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-#app{position:relative;width:375px;height:812px;max-width:100vw;flex:none;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;transition:background .6s}
+#app{position:relative;width:375px;height:812px;max-width:100vw;flex:none;margin:0 auto;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;transition:background .6s}
 .night{background:#05070E}
 .dawn{background:linear-gradient(180deg,#2B4C7E 0%,#6D6898 52%,#C4A7CB 100%)}
 .sunset{background:linear-gradient(180deg,#1E3A8A 0%,#7C2D56 50%,#EA580C 100%)}
@@ -47,7 +47,8 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px
 #hudPhase{font-size:11px;color:var(--mute)}
 .icon{width:44px;height:44px;border-radius:6px;background:var(--surf2);border:1px solid var(--line);display:grid;place-items:center;color:var(--cyan);cursor:pointer}
 .icon:hover,.icon:focus-visible{border-color:var(--cyan);outline:none}
-main{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 10px}
+#sets{color:rgba(0,240,255,.68)}#sets:hover,#sets:focus-visible{color:var(--cyan)}
+main{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 10px}
 .hb{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;color:inherit;font:inherit;border-radius:6px}
 .hb:hover .chev,.hb:focus-visible .chev{color:var(--cyan)}
 .chev{color:var(--mute);flex:none;margin-left:2px}
@@ -116,11 +117,21 @@ html[lang=en] #optMe .m{font:400 12px var(--px);-webkit-text-stroke:0}
 .scrub{width:100%;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:6px 6px 0}
 .scrub input{width:100%;accent-color:var(--cyan);height:28px}
 #offLbl{font-size:11px;color:var(--cyan);min-width:56px;text-align:right}
-footer{display:flex;justify-content:space-between;gap:4px 8px;padding:10px 16px max(56px,calc(env(safe-area-inset-bottom) + 24px));font:16px var(--mono);color:var(--mute);flex-wrap:wrap}
+footer{display:flex;justify-content:space-between;gap:4px 8px;padding:10px 16px 28px;font:16px var(--mono);color:var(--mute);flex-wrap:wrap}
 footer i{display:inline-block;vertical-align:middle;margin-right:5px}
-#ov{position:absolute;inset:0;z-index:10;background:rgba(5,7,14,.75);display:flex;align-items:flex-end}
+#ov{position:fixed;inset:0;z-index:10;background:rgba(5,7,14,.75);display:flex;align-items:flex-end;justify-content:center}
+.spots{padding:4px 12px max(40px,calc(env(safe-area-inset-bottom) + 24px))}
+.sph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 4px 10px}
+.sph h2{margin:0;font:400 16px var(--px);color:var(--mute)}
+#spotSub{font-size:12px;color:var(--dim)}
+.slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sp{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:var(--surf2);cursor:pointer;color:var(--ink);font:400 15px var(--body);text-align:left;min-width:0}
+.sp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp em{font:700 11px var(--mono);color:var(--cyan);font-style:normal;white-space:nowrap;flex:none}
+.sp.on{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px rgba(0,240,255,.25)}
+.sp:hover{border-color:var(--cyan)}
 #ov[hidden]{display:none}
-.sheet{width:100%;max-height:94%;overflow:auto;background:var(--surf);border:1px solid var(--cyan);border-bottom:0;border-radius:12px 12px 0 0;padding:8px 16px 20px;animation:up .22s cubic-bezier(.2,0,0,1)}
+.sheet{width:100%;max-width:440px;max-height:94%;overflow:auto;background:var(--surf);border:1px solid var(--cyan);border-bottom:0;border-radius:12px 12px 0 0;padding:8px 16px 20px;animation:up .22s cubic-bezier(.2,0,0,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}#app{transition:none}}
 .handle{width:40px;height:4px;border-radius:9px;background:var(--line);margin:0 auto 10px}
@@ -163,8 +174,8 @@ footer i{display:inline-block;vertical-align:middle;margin-right:5px}
       <div class="coords mono" id="hudCoords"></div>
     </button>
     <div class="rt">
-      <button class="icon" id="sets"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
       <button class="icon" id="gear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></button>
+      <button class="icon" id="sets"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
     </div>
   </header>
   <main>
@@ -184,15 +195,13 @@ footer i{display:inline-block;vertical-align:middle;margin-right:5px}
     </div>
   </main>
   <footer><span><i style="width:12px;height:2px;background:var(--cyan)"></i><span data-t="neon"></span> <i style="width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:10px"></i><span data-t="planets"></span></span></footer>
+  <section class="spots"><div class="sph"><h2 data-t="spotsT"></h2><span id="spotSub"></span></div><div id="spotList" class="slist"></div></section>
 
   <div id="ov" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sT">
       <div class="handle"></div>
       <div class="sh"><div><h3 id="sT" data-t="title"></h3><p data-t="sub"></p></div><button class="x" id="close">×</button></div>
       <div class="langrow"><span class="lab" style="margin:0" data-t="lang"></span><div class="seg" id="seg"><button data-l="ko">한국어</button><button data-l="en">English</button></div></div>
-      <div class="lab" data-t="spots"></div>
-      <div class="presets" id="presets"></div>
-      <label class="f"><span data-t="name"></span><input class="in" id="iName"></label>
       <div class="two">
         <label class="f"><span data-t="lat"></span><input class="in mono" id="iLat" type="number" step="0.0001" min="-90" max="90"></label>
         <label class="f"><span data-t="lng"></span><input class="in mono" id="iLng" type="number" step="0.0001" min="-180" max="180"></label>
@@ -308,17 +317,26 @@ const T={
   apply:'적용하기',reset:'현재 시간·위치로 되돌리기',phase:{night:'깊은 밤',dawn:'새벽',sunset:'노을',day:'낮'},custom:'사용자 지정 위치',cur:'현재 위치',planet:'행성',sunSub:'항성',lit:p=>`${p}% 밝음`,
   empty:'밝은 별이 보이지 않는 시간대예요.',rise:'일출',set:'일몰',geoFail:'GPS를 쓸 수 없어 남산서울타워로 설정했어요. 위도·경도를 직접 넣을 수 있어요.',gps:'위치·시간 설정',close:'닫기',play:'시간 재생',pause:'일시정지',shift:'시간 이동',
   when:(mo,d,h,mi)=>`${mo}월 ${d}일 · ${h<12?'오전':'오후'} ${(h%12)||12}:${mi}`,coords:(la,ln)=>`${la>=0?'북위':'남위'} ${Math.abs(la).toFixed(4)} · ${ln>=0?'동경':'서경'} ${Math.abs(ln).toFixed(4)}`,
-  compass:['N','E','S','W'],scanning:'지금 계신 곳의 하늘을 찾는 중…',found:c=>`찾았어요!\n${c}`,noGps:'위치를 찾지 못해서\n남산서울타워 기준으로 보여드려요',here:'지금 여기서',at:p=>`${p}에서`,sumN:(w,c,p)=>`${w} 별자리 <b>${c}</b>개 · 행성 <b>${p}</b>개가 보여요`,sumD:(w,c)=>`${w} 별자리 <b>${c}</b>개가 떠 있지만 낮이라 안 보여요`,cmp:'내 방향',cmpOn:(d,h)=>`폰 방향 ${d} ${h}°`,cmpWait:'방향 읽는 중…',noSensor:'나침반 센서를 쓸 수 없어요. 폰에서 열어주세요.',locate:'내 위치 찾기',edit:'장소·시간 바꾸기',alt:a=>`고도 ${a}°`,sky:'선택한 장소와 시간의 하늘 지도'},
+  compass:['N','E','S','W'],spotsT:'추천 장소',nearMe:'내 위치에서 가까운 순',nearView:'보고 있는 곳에서 가까운 순',scanning:'지금 계신 곳의 하늘을 찾는 중…',found:c=>`찾았어요!\n${c}`,noGps:'위치를 찾지 못해서\n남산서울타워 기준으로 보여드려요',here:'지금 여기서',at:p=>`${p}에서`,sumN:(w,c,p)=>`${w} 별자리 <b>${c}</b>개 · 행성 <b>${p}</b>개가 보여요`,sumD:(w,c)=>`${w} 별자리 <b>${c}</b>개가 떠 있지만 낮이라 안 보여요`,cmp:'내 방향',cmpOn:(d,h)=>`폰 방향 ${d} ${h}°`,cmpWait:'방향 읽는 중…',noSensor:'나침반 센서를 쓸 수 없어요. 폰에서 열어주세요.',locate:'내 위치 찾기',edit:'장소·시간 바꾸기',alt:a=>`고도 ${a}°`,sky:'선택한 장소와 시간의 하늘 지도'},
  en:{north:'NORTH UP',rot:n=>`ROTATED ${n}°`,resetN:'Reset to North',now:'RECOMMENDED STARS',neon:'NEON SKY',planets:'PLANETS',hint:'DRAG TO ROTATE · TAP ANY STAR',
   title:'SKY SETTINGS',sub:'Location, date, and observation time (KST).',lang:'LANGUAGE',spots:'SUGGESTED SPOTS',name:'NAME',lat:'LATITUDE',lng:'LONGITUDE',date:'DATE',time:'TIME PICKER',hour:'HOUR',min:'MIN',ap:'AM / PM',am:'AM',pm:'PM',
   apply:'APPLY',reset:'Reset to current time & location',phase:{night:'DEEP NIGHT',dawn:'DAWN',sunset:'SUNSET',day:'DAYTIME'},custom:'Custom Observer',cur:'Current Location',planet:'Planet',sunSub:'Our Star',lit:p=>`${p}% lit`,
   empty:'No bright stars at this hour.',rise:'Sunrise',set:'Sunset',geoFail:'GPS is unavailable here, so N Seoul Tower is used. You can type coordinates.',gps:'Location and time settings',close:'Close settings',play:'Play time',pause:'Pause time',shift:'Shift time',
   when:(mo,d,h,mi)=>`${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]} ${d} · ${(h%12)||12}:${mi} ${h<12?'AM':'PM'}`,coords:(la,ln)=>`${Math.abs(la).toFixed(4)}° ${la>=0?'N':'S'}, ${Math.abs(ln).toFixed(4)}° ${ln>=0?'E':'W'}`,
-  compass:['N','E','S','W'],scanning:'Finding the sky above you…',found:c=>`Found you!\n${c}`,noGps:'Location unavailable.\nShowing N Seoul Tower.',here:'From here now:',at:p=>`From ${p}:`,sumN:(w,c,p)=>`${w} <b>${c}</b> constellations · <b>${p}</b> planets`,sumD:(w,c)=>`${w} <b>${c}</b> constellations up · daylight`,cmp:'MY VIEW',cmpOn:(d,h)=>`FACING ${d} ${h}°`,cmpWait:'Reading heading…',noSensor:'No compass sensor here. Open it on a phone.',locate:'Find my location',edit:'Change place and time',alt:a=>`Alt ${a}°`,sky:'Sky dome for the chosen place and time'}};
-const PRESETS=[{ko:'남산서울타워, 서울',en:'N Seoul Tower, Seoul',ks:'남산서울타워',es:'N Seoul Tower',lat:37.5512,lng:126.9882,sil:'tower'},
- {ko:'해운대 해수욕장, 부산',en:'Haeundae Beach, Busan',ks:'해운대',es:'Haeundae Beach',lat:35.1587,lng:129.1604,sil:'sea'},
- {ko:'성산일출봉, 제주',en:'Seongsan Ilchulbong, Jeju',ks:'성산일출봉',es:'Seongsan Ilchulbong',lat:33.4581,lng:126.9425,sil:'sea'},
- {ko:'첨성대, 경주',en:'Cheomseongdae, Gyeongju',ks:'첨성대',es:'Cheomseongdae',lat:35.8347,lng:129.2190,sil:'hill'}];
+  compass:['N','E','S','W'],spotsT:'STARGAZING SPOTS',nearMe:'Nearest to you',nearView:'Nearest to this view',scanning:'Finding the sky above you…',found:c=>`Found you!\n${c}`,noGps:'Location unavailable.\nShowing N Seoul Tower.',here:'From here now:',at:p=>`From ${p}:`,sumN:(w,c,p)=>`${w} <b>${c}</b> constellations · <b>${p}</b> planets`,sumD:(w,c)=>`${w} <b>${c}</b> constellations up · daylight`,cmp:'MY VIEW',cmpOn:(d,h)=>`FACING ${d} ${h}°`,cmpWait:'Reading heading…',noSensor:'No compass sensor here. Open it on a phone.',locate:'Find my location',edit:'Change place and time',alt:a=>`Alt ${a}°`,sky:'Sky dome for the chosen place and time'}};
+const PRESETS=[
+ {ko:'남산서울타워, 서울',en:'N Seoul Tower, Seoul',ks:'남산서울타워',es:'N Seoul Tower',rk:'서울',re:'Seoul',lat:37.5512,lng:126.9882,sil:'tower'},
+ {ko:'해운대 해수욕장, 부산',en:'Haeundae Beach, Busan',ks:'해운대',es:'Haeundae Beach',rk:'부산',re:'Busan',lat:35.1587,lng:129.1604,sil:'sea'},
+ {ko:'성산일출봉, 제주',en:'Seongsan Ilchulbong, Jeju',ks:'성산일출봉',es:'Seongsan Ilchulbong',rk:'제주',re:'Jeju',lat:33.4581,lng:126.9425,sil:'sea'},
+ {ko:'첨성대, 경주',en:'Cheomseongdae, Gyeongju',ks:'첨성대',es:'Cheomseongdae',rk:'경주',re:'Gyeongju',lat:35.8347,lng:129.2190,sil:'hill'},
+ {ko:'안반데기, 강릉',en:'Anbandegi, Gangneung',ks:'안반데기',es:'Anbandegi',rk:'강릉 · 해발 약 1,100m',re:'Gangneung · ~1,100 m',lat:37.6236,lng:128.7413,sil:'hill'},
+ {ko:'별마로천문대, 영월',en:'Byeolmaro Observatory, Yeongwol',ks:'별마로천문대',es:'Byeolmaro Observatory',rk:'영월 · 공립 천문대',re:'Yeongwol · public observatory',lat:37.1998,lng:128.4870,sil:'hill'},
+ {ko:'청옥산 육백마지기, 평창',en:'Yukbaekmajigi, Pyeongchang',ks:'육백마지기',es:'Yukbaekmajigi',rk:'평창 청옥산 · 해발 약 1,256m',re:'Pyeongchang · ~1,256 m',lat:37.4180,lng:128.5200,sil:'hill'},
+ {ko:'매봉산 바람의 언덕, 태백',en:'Maebongsan Wind Hill, Taebaek',ks:'바람의 언덕',es:'Maebongsan Wind Hill',rk:'태백 매봉산 · 고지대',re:'Taebaek · highland',lat:37.2179,lng:128.9575,sil:'hill'},
+ {ko:'당포성, 연천',en:'Dangposeong, Yeoncheon',ks:'당포성',es:'Dangposeong',rk:'연천 · 수도권에서 가까움',re:'Yeoncheon · near Seoul',lat:38.0260,lng:127.0040,sil:'hill'},
+ {ko:'운여해변, 태안',en:'Unyeo Beach, Taean',ks:'운여해변',es:'Unyeo Beach',rk:'태안 안면도 · 해변',re:'Taean · beach',lat:36.4880,lng:126.3380,sil:'sea'},
+ {ko:'1100고지, 서귀포',en:'1100 Highland, Seogwipo',ks:'1100고지',es:'1100 Highland',rk:'서귀포 · 한라산 고지대',re:'Seogwipo · Hallasan highland',lat:33.3576,lng:126.4629,sil:'hill'},
+ {ko:'구둔역, 양평',en:'Gudun Station, Yangpyeong',ks:'구둔역',es:'Gudun Station',rk:'양평 · 폐역',re:'Yangpyeong · old station',lat:37.5079,lng:127.7967,sil:'hill'}];
 const KO8=['북쪽','북동쪽','동쪽','남동쪽','남쪽','남서쪽','서쪽','북서쪽'],EN16='N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW'.split(' ');
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -407,7 +425,7 @@ function render(){
     g+=`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="6" fill="#05070E" stroke="#3B494B"/><text x="${x}" y="${y+10.5}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Gowun Dodum,monospace" font-size="30">${tx.compass[i]}</text>`});
   if(hintOn&&!cmpOn)g+=HINT;
   $('sky').innerHTML=g;
-  tip(P,objs,sp);chips(P,objs);
+  tip(P,objs,sp);chips(P,objs);spots();
 }
 function info(k,P,objs){if(!k)return null;if(/^s\d/.test(k)){const i=+k.slice(1),s=S[i],c=C[OWN[i]];return{name:starName(s.n),sub:c?(lang==='ko'?c.ko:c.en):'',a:P[i]}}
   const o=objs.find(o=>o.k===k);return o&&{name:objName(o),sub:o.k==='sun'?t().sunSub:o.k==='moon'?t().lit(Math.round(o.ill*100)):t().planet,a:o.a}}
@@ -436,26 +454,23 @@ $('off').oninput=e=>{off=+e.target.value;render()};
 
 function openSheet(){draft={...st};$('geoNote').textContent='';fillSheet();$('ov').hidden=false;$('close').focus({preventScroll:true})}
 function closeSheet(){$('ov').hidden=true;$('hLoc').focus()}
-function fillSheet(){$('iName').value=placeName(draft);$('iLat').value=draft.lat;$('iLng').value=draft.lng;$('iDate').value=draft.date;wheel();presets()}
+function fillSheet(){$('iLat').value=draft.lat;$('iLng').value=draft.lng;$('iDate').value=draft.date;wheel()}
 function wheel(){const H=(draft.h%12)||12;
   $('hP').textContent=pad(H===1?12:H-1);$('hV').textContent=pad(H);$('hN').textContent=pad(H===12?1:H+1);
   $('mP').textContent=pad((draft.m+55)%60);$('mV').textContent=pad(draft.m);$('mN').textContent=pad((draft.m+5)%60);
   $('ampm').textContent=draft.h<12?t().am:t().pm;
   $('dPhase').textContent=draft.date?t().phase[phaseOf(toMs(draft),draft.lat,draft.lng).k]:''}
-function presets(){$('presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" data-i="${i}" class="${draft.pi===i?'on':''}">${esc(lang==='ko'?p.ks:p.es)}</button>`).join('')}
-$('presets').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;Object.assign(draft,{pi:i,custom:'',lat:PRESETS[i].lat,lng:PRESETS[i].lng});fillSheet()};
 const hr=d=>{const am=draft.h<12;let H=((draft.h%12)||12)+d;H=H<1?12:H>12?1:H;draft.h=(H%12)+(am?0:12);wheel()};
 $('hP').onclick=()=>hr(-1);$('hN').onclick=()=>hr(1);
 $('mP').onclick=()=>{draft.m=(draft.m+55)%60;wheel()};$('mN').onclick=()=>{draft.m=(draft.m+5)%60;wheel()};
 $('ampm').onclick=()=>{draft.h=(draft.h+12)%24;wheel()};
-$('iName').oninput=e=>{draft.pi=null;draft.custom=e.target.value;presets()};
-const coord=(id,key,lim)=>$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){draft[key]=Math.max(-lim,Math.min(lim,v));if(draft.pi!=null){draft.pi=null;draft.custom=$('iName').value}wheel();presets()}};
+const coord=(id,key,lim)=>$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){draft[key]=Math.max(-lim,Math.min(lim,v));if(draft.pi!=null){draft.pi=null;draft.custom=''}wheel()}};
 coord('iLat','lat',90);coord('iLng','lng',180);
 $('iDate').onchange=e=>{if(e.target.value){draft.date=e.target.value;wheel()}};
 $('apply').onclick=()=>{st={...draft};off=0;$('off').value=0;sel=null;closeSheet();render()};
 $('reset').onclick=()=>{closeSheet();locate()};
 $('seg').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('here-stars-lang',lang)}catch(_){}
-  if(draft&&draft.pi==null&&draft.custom!=='@cur')draft.custom=$('iName').value;staticText();if(draft)fillSheet();render()};
+  staticText();if(draft)fillSheet();render()};
 $('gear').onclick=()=>locate();$('sets').onclick=openSheet;$('hLoc').onclick=openSheet;$('close').onclick=closeSheet;
 $('ov').onclick=e=>{if(e.target.id==='ov')closeSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeSheet()});
@@ -465,12 +480,21 @@ let scanT=0;
 function locate(){const t0=Date.now(),sc=$('scan');clearTimeout(scanT);sc.classList.remove('out');sc.hidden=false;$('scanTxt').textContent=t().scanning;
   let fired=false;const fin=(p)=>{if(fired)return;fired=true;setTimeout(()=>{
     const base={...nowKst()};
+    if(p)userPos={lat:p.coords.latitude,lng:p.coords.longitude};
     st=p?{...base,pi:null,custom:'@cur',lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4)}:{...base,pi:0,custom:'',lat:PRESETS[0].lat,lng:PRESETS[0].lng};
     off=0;$('off').value=0;sel=null;render();
     $('scanTxt').textContent=p?t().found(t().coords(st.lat,st.lng)):t().noGps;
     scanT=setTimeout(()=>{sc.classList.add('out');scanT=setTimeout(()=>{sc.hidden=true},500)},p?1300:2200)},Math.max(0,1100-(Date.now()-t0)))};
   try{navigator.geolocation.getCurrentPosition(fin,()=>fin(null),{timeout:6000,maximumAge:60000})}catch(_){fin(null)}
   setTimeout(()=>fin(null),7000)}
+function km(a,b){const R=6371,dLa=(b.lat-a.lat)*D,dLo=(b.lng-a.lng)*D,x=Math.sin(dLa/2)**2+Math.cos(a.lat*D)*Math.cos(b.lat*D)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function spots(){const from=userPos||{lat:st.lat,lng:st.lng};$('spotSub').textContent=userPos?t().nearMe:t().nearView;
+  const list=PRESETS.map((p,i)=>({p,i,d:km(from,p)})).sort((a,b)=>a.d-b.d);
+  $('spotList').innerHTML=list.map(({p,i,d})=>`<button class="sp${st.pi===i?' on':''}" data-i="${i}" title="${esc(lang==='ko'?p.rk:p.re)}"><span>${esc(lang==='ko'?p.ks:p.es)}</span><em>${d<1?'<1':d<10?d.toFixed(1):Math.round(d).toLocaleString()} km</em></button>`).join('')}
+$('spotList').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;
+  st={...st,pi:i,custom:'',lat:PRESETS[i].lat,lng:PRESETS[i].lng};off=0;$('off').value=0;sel=null;render();
+  const top=document.querySelector('header');try{($('app').scrollHeight>$('app').clientHeight?$('app'):window).scrollTo({top:0,behavior:'smooth'})}catch(_){scrollTo(0,0)}};
+let userPos=null;
 let cmpOn=false,head=null,cmpTO=0,toastT=0;
 function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},3200)}
 function onOri(e){let h=null;if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;
