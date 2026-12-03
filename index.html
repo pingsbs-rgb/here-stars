@@ -2,8 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Here, Stars</title>
+<meta name="description" content="지금 내 위치에서 보이는 별자리와 방향을 알려주는 레트로 네온 별 지도">
+<meta name="theme-color" content="#05070E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Here, Stars">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Gowun+Dodum&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -17,6 +26,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#020308;color:var(--ink);font:14px/1.45 var(--body);overflow-x:clip}
 body{display:grid;place-items:center;min-height:100svh}
+@media (max-width:500px){body{display:block;background:#05070E}html body #app{width:100%;height:auto;min-height:100svh;max-width:none;margin:0}}
 button,input{font:inherit;color:inherit}
 .px{font-family:var(--px);letter-spacing:.5px}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -27,7 +37,7 @@ button,input{font:inherit;color:inherit}
 .day{background:linear-gradient(180deg,#0A5F92 0%,#2A8FC4 48%,#8FA57A 74%,#C79A3C 100%)}
 .day .now h2,.day footer,.day #offLbl{color:#13243A}
 .day .scrub input{accent-color:#0B3E66}
-.brand{display:flex;align-items:center;gap:7px;padding:40px 16px 0;font:400 14px var(--px);color:var(--cyan);letter-spacing:.6px;text-shadow:0 0 8px rgba(0,240,255,.55)}
+.brand{display:flex;align-items:center;gap:7px;padding:max(40px,calc(env(safe-area-inset-top) + 14px)) 16px 0;font:400 14px var(--px);color:var(--cyan);letter-spacing:.6px;text-shadow:0 0 8px rgba(0,240,255,.55)}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 16px 6px}
 .loc{display:flex;align-items:center;gap:6px;font-size:19px;line-height:1.3;text-transform:uppercase}
 .loc i{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none;box-shadow:0 0 8px var(--cyan)}
@@ -106,7 +116,7 @@ html[lang=en] #optMe .m{font:400 12px var(--px);-webkit-text-stroke:0}
 .scrub{width:100%;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:6px 6px 0}
 .scrub input{width:100%;accent-color:var(--cyan);height:28px}
 #offLbl{font-size:11px;color:var(--cyan);min-width:56px;text-align:right}
-footer{display:flex;justify-content:space-between;gap:4px 8px;padding:10px 16px 56px;font:16px var(--mono);color:var(--mute);flex-wrap:wrap}
+footer{display:flex;justify-content:space-between;gap:4px 8px;padding:10px 16px max(56px,calc(env(safe-area-inset-bottom) + 24px));font:16px var(--mono);color:var(--mute);flex-wrap:wrap}
 footer i{display:inline-block;vertical-align:middle;margin-right:5px}
 #ov{position:absolute;inset:0;z-index:10;background:rgba(5,7,14,.75);display:flex;align-items:flex-end}
 #ov[hidden]{display:none}
@@ -472,6 +482,7 @@ function cmpStop(keep){cmpOn=false;removeEventListener('deviceorientationabsolut
 $('optN').onclick=()=>{if(cmpOn)cmpStop(false);else{rot=0;render()}};$('optMe').onclick=()=>{if(!cmpOn)cmpStart()};
 st={...st,...nowKst()};sel=null;
 staticText();render();locate();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude\.ai|claudeusercontent/.test(location.hostname)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 }
 </script>
 </body>
