@@ -125,11 +125,11 @@ footer i{display:inline-block;vertical-align:middle;margin-right:5px}
 .sph h2{margin:0;font:400 16px var(--px);color:var(--mute)}
 #spotSub{font-size:12px;color:var(--dim)}
 .slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.sp{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:var(--surf2);cursor:pointer;color:var(--ink);font:400 15px var(--body);text-align:left;min-width:0}
+.sp{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:8px 12px;border-radius:4px;border:1px solid rgba(59,73,75,.45);background:var(--surf2);cursor:pointer;color:var(--ink);font:400 15px var(--body);text-align:left;min-width:0}
 .sp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp em{font:700 11px var(--mono);color:var(--cyan);font-style:normal;white-space:nowrap;flex:none}
 .sp.on{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px rgba(0,240,255,.25)}
-.sp:hover{border-color:var(--cyan)}
+@media (hover:hover){.sp:hover{border-color:var(--cyan)}}
 #ov[hidden]{display:none}
 .sheet{width:100%;max-width:440px;max-height:94%;overflow:auto;background:var(--surf);border:1px solid var(--cyan);border-bottom:0;border-radius:12px 12px 0 0;padding:8px 16px 20px;animation:up .22s cubic-bezier(.2,0,0,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -317,13 +317,13 @@ const T={
   apply:'적용하기',reset:'현재 시간·위치로 되돌리기',phase:{night:'깊은 밤',dawn:'새벽',sunset:'노을',day:'낮'},custom:'사용자 지정 위치',cur:'현재 위치',planet:'행성',sunSub:'항성',lit:p=>`${p}% 밝음`,
   empty:'밝은 별이 보이지 않는 시간대예요.',rise:'일출',set:'일몰',geoFail:'GPS를 쓸 수 없어 남산서울타워로 설정했어요. 위도·경도를 직접 넣을 수 있어요.',gps:'위치·시간 설정',close:'닫기',play:'시간 재생',pause:'일시정지',shift:'시간 이동',
   when:(mo,d,h,mi)=>`${mo}월 ${d}일 · ${h<12?'오전':'오후'} ${(h%12)||12}:${mi}`,coords:(la,ln)=>`${la>=0?'북위':'남위'} ${Math.abs(la).toFixed(4)} · ${ln>=0?'동경':'서경'} ${Math.abs(ln).toFixed(4)}`,
-  compass:['N','E','S','W'],spotsT:'추천 장소',nearMe:'내 위치에서 가까운 순',nearView:'보고 있는 곳에서 가까운 순',scanning:'지금 계신 곳의 하늘을 찾는 중…',found:c=>`찾았어요!\n${c}`,noGps:'위치를 찾지 못해서\n남산서울타워 기준으로 보여드려요',here:'지금 여기서',at:p=>`${p}에서`,sumN:(w,c,p)=>`${w} 별자리 <b>${c}</b>개 · 행성 <b>${p}</b>개가 보여요`,sumD:(w,c)=>`${w} 별자리 <b>${c}</b>개가 떠 있지만 낮이라 안 보여요`,cmp:'내 방향',cmpOn:(d,h)=>`폰 방향 ${d} ${h}°`,cmpWait:'방향 읽는 중…',noSensor:'나침반 센서를 쓸 수 없어요. 폰에서 열어주세요.',locate:'내 위치 찾기',edit:'장소·시간 바꾸기',alt:a=>`고도 ${a}°`,sky:'선택한 장소와 시간의 하늘 지도'},
+  compass:['N','E','S','W'],spotsT:'추천 장소',nearMe:'내 위치에서 가까운 순',nearView:'남산서울타워에서 가까운 순',scanning:'지금 계신 곳의 하늘을 찾는 중…',found:c=>`찾았어요!\n${c}`,noGps:'위치를 찾지 못해서\n남산서울타워 기준으로 보여드려요',here:'지금 여기서',at:p=>`${p}에서`,sumN:(w,c,p)=>`${w} 별자리 <b>${c}</b>개 · 행성 <b>${p}</b>개가 보여요`,sumD:(w,c)=>`${w} 별자리 <b>${c}</b>개가 떠 있지만 낮이라 안 보여요`,cmp:'내 방향',cmpOn:(d,h)=>`폰 방향 ${d} ${h}°`,cmpWait:'방향 읽는 중…',noSensor:'나침반 센서를 쓸 수 없어요. 폰에서 열어주세요.',locate:'내 위치 찾기',edit:'장소·시간 바꾸기',alt:a=>`고도 ${a}°`,sky:'선택한 장소와 시간의 하늘 지도'},
  en:{north:'NORTH UP',rot:n=>`ROTATED ${n}°`,resetN:'Reset to North',now:'RECOMMENDED STARS',neon:'NEON SKY',planets:'PLANETS',hint:'DRAG TO ROTATE · TAP ANY STAR',
   title:'SKY SETTINGS',sub:'Location, date, and observation time (KST).',lang:'LANGUAGE',spots:'SUGGESTED SPOTS',name:'NAME',lat:'LATITUDE',lng:'LONGITUDE',date:'DATE',time:'TIME PICKER',hour:'HOUR',min:'MIN',ap:'AM / PM',am:'AM',pm:'PM',
   apply:'APPLY',reset:'Reset to current time & location',phase:{night:'DEEP NIGHT',dawn:'DAWN',sunset:'SUNSET',day:'DAYTIME'},custom:'Custom Observer',cur:'Current Location',planet:'Planet',sunSub:'Our Star',lit:p=>`${p}% lit`,
   empty:'No bright stars at this hour.',rise:'Sunrise',set:'Sunset',geoFail:'GPS is unavailable here, so N Seoul Tower is used. You can type coordinates.',gps:'Location and time settings',close:'Close settings',play:'Play time',pause:'Pause time',shift:'Shift time',
   when:(mo,d,h,mi)=>`${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[mo-1]} ${d} · ${(h%12)||12}:${mi} ${h<12?'AM':'PM'}`,coords:(la,ln)=>`${Math.abs(la).toFixed(4)}° ${la>=0?'N':'S'}, ${Math.abs(ln).toFixed(4)}° ${ln>=0?'E':'W'}`,
-  compass:['N','E','S','W'],spotsT:'STARGAZING SPOTS',nearMe:'Nearest to you',nearView:'Nearest to this view',scanning:'Finding the sky above you…',found:c=>`Found you!\n${c}`,noGps:'Location unavailable.\nShowing N Seoul Tower.',here:'From here now:',at:p=>`From ${p}:`,sumN:(w,c,p)=>`${w} <b>${c}</b> constellations · <b>${p}</b> planets`,sumD:(w,c)=>`${w} <b>${c}</b> constellations up · daylight`,cmp:'MY VIEW',cmpOn:(d,h)=>`FACING ${d} ${h}°`,cmpWait:'Reading heading…',noSensor:'No compass sensor here. Open it on a phone.',locate:'Find my location',edit:'Change place and time',alt:a=>`Alt ${a}°`,sky:'Sky dome for the chosen place and time'}};
+  compass:['N','E','S','W'],spotsT:'STARGAZING SPOTS',nearMe:'Nearest to you',nearView:'Nearest to N Seoul Tower',scanning:'Finding the sky above you…',found:c=>`Found you!\n${c}`,noGps:'Location unavailable.\nShowing N Seoul Tower.',here:'From here now:',at:p=>`From ${p}:`,sumN:(w,c,p)=>`${w} <b>${c}</b> constellations · <b>${p}</b> planets`,sumD:(w,c)=>`${w} <b>${c}</b> constellations up · daylight`,cmp:'MY VIEW',cmpOn:(d,h)=>`FACING ${d} ${h}°`,cmpWait:'Reading heading…',noSensor:'No compass sensor here. Open it on a phone.',locate:'Find my location',edit:'Change place and time',alt:a=>`Alt ${a}°`,sky:'Sky dome for the chosen place and time'}};
 const PRESETS=[
  {ko:'남산서울타워, 서울',en:'N Seoul Tower, Seoul',ks:'남산서울타워',es:'N Seoul Tower',rk:'서울',re:'Seoul',lat:37.5512,lng:126.9882,sil:'tower'},
  {ko:'해운대 해수욕장, 부산',en:'Haeundae Beach, Busan',ks:'해운대',es:'Haeundae Beach',rk:'부산',re:'Busan',lat:35.1587,lng:129.1604,sil:'sea'},
@@ -352,7 +352,7 @@ const starName=n=>lang==='ko'&&KO_STAR[n]||n;
 const objName=o=>lang==='ko'?o.ko:o.n;
 function phaseOf(ms,lat,lng){const s=sunPos(ms),a=altaz(s.ra,s.dec,lstOf(ms,lng),lat);let k;
   if(a.alt>=0)k='day';else if(a.alt>=-12)k=a.az<180?'dawn':'sunset';else k='night';return{k,alt:a.alt}}
-function xy(alt,az){const r=176*(90-alt)/90,a=(az+rot)*D;return[200+r*Math.sin(a),200-r*Math.cos(a)]}
+function xy(alt,az){const r=176*(90-alt)/90,a=(az+rot)*D;return[200-r*Math.sin(a),200-r*Math.cos(a)]}
 const pad=v=>String(v).padStart(2,'0');
 
 function staticText(){document.documentElement.lang=lang;document.title='Here, Stars';$('brand').textContent='Here, Stars';
@@ -421,7 +421,7 @@ function render(){
   const lo=vis<.5?.35:1;
   g+=labels.map(([x,y,s,c,isName,w])=>isName?`<text opacity="${w?1:lo}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-family="Space Mono,Gowun Dodum,monospace" font-size="${w?9:7.4}"${w?' font-weight="700"':''}>${esc(s)}</text>`:`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Gowun Dodum,monospace" font-size="7.4" letter-spacing=".3" opacity="${.9*lo}">${esc(s)}</text>`).join('');
   const sp=selPos(P,objs);if(sp)g+=`<circle cx="${sp[0]}" cy="${sp[1]}" r="8" fill="none" stroke="#FF2A85" stroke-width="1.2"/>`;
-  [0,90,180,270].forEach((az,i)=>{const a=(az+rot)*D,x=200+190*Math.sin(a),y=200-190*Math.cos(a),c=i%2?'#FF2A85':'#00F0FF';
+  [0,90,180,270].forEach((az,i)=>{const a=(az+rot)*D,x=200-190*Math.sin(a),y=200-190*Math.cos(a),c=i%2?'#FF2A85':'#00F0FF';
     g+=`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="6" fill="#05070E" stroke="#3B494B"/><text x="${x}" y="${y+10.5}" text-anchor="middle" fill="${c}" font-family="Silkscreen,Gowun Dodum,monospace" font-size="30">${tx.compass[i]}</text>`});
   if(hintOn&&!cmpOn)g+=HINT;
   $('sky').innerHTML=g;
@@ -488,12 +488,11 @@ function locate(){const t0=Date.now(),sc=$('scan');clearTimeout(scanT);sc.classL
   try{navigator.geolocation.getCurrentPosition(fin,()=>fin(null),{timeout:6000,maximumAge:60000})}catch(_){fin(null)}
   setTimeout(()=>fin(null),7000)}
 function km(a,b){const R=6371,dLa=(b.lat-a.lat)*D,dLo=(b.lng-a.lng)*D,x=Math.sin(dLa/2)**2+Math.cos(a.lat*D)*Math.cos(b.lat*D)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
-function spots(){const from=userPos||{lat:st.lat,lng:st.lng};$('spotSub').textContent=userPos?t().nearMe:t().nearView;
+function spots(){const from=userPos||{lat:PRESETS[0].lat,lng:PRESETS[0].lng};$('spotSub').textContent=userPos?t().nearMe:t().nearView;
   const list=PRESETS.map((p,i)=>({p,i,d:km(from,p)})).sort((a,b)=>a.d-b.d);
   $('spotList').innerHTML=list.map(({p,i,d})=>`<button class="sp${st.pi===i?' on':''}" data-i="${i}" title="${esc(lang==='ko'?p.rk:p.re)}"><span>${esc(lang==='ko'?p.ks:p.es)}</span><em>${d<1?'<1':d<10?d.toFixed(1):Math.round(d).toLocaleString()} km</em></button>`).join('')}
 $('spotList').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;
-  st={...st,pi:i,custom:'',lat:PRESETS[i].lat,lng:PRESETS[i].lng};off=0;$('off').value=0;sel=null;render();
-  const top=document.querySelector('header');try{($('app').scrollHeight>$('app').clientHeight?$('app'):window).scrollTo({top:0,behavior:'smooth'})}catch(_){scrollTo(0,0)}};
+  st={...st,pi:i,custom:'',lat:PRESETS[i].lat,lng:PRESETS[i].lng};off=0;$('off').value=0;sel=null;render()};
 let userPos=null;
 let cmpOn=false,head=null,cmpTO=0,toastT=0;
 function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},3200)}
